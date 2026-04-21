@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investor Dashboard - Real Estate SaaS</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-building me-2"></i>RealEstate SaaS
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="dashboard.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="properties.html">Properties</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="portfolio.html">Portfolio</a>
+                    </li>
+                    <li class="nav-item">
+                        <button class="btn btn-outline-light ms-2" id="connectWallet">
+                            <i class="fas fa-wallet me-2"></i>Connect Wallet
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="container-fluid" style="margin-top: 80px;">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#overview">
+                                <i class="fas fa-tachometer-alt me-2"></i>Overview
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#investments">
+                                <i class="fas fa-chart-line me-2"></i>Investments
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#properties">
+                                <i class="fas fa-home me-2"></i>My Properties
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#transactions">
+                                <i class="fas fa-exchange-alt me-2"></i>Transactions
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#dividends">
+                                <i class="fas fa-dollar-sign me-2"></i>Dividends
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#settings">
+                                <i class="fas fa-cog me-2"></i>Settings
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <!-- Overview Section -->
+                <section id="overview" class="dashboard-section">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2">Dashboard Overview</h1>
+                        <div class="btn-toolbar mb-2 mb-md-0">
+                            <div class="btn-group me-2">
+                                <button type="button" class="btn btn-sm btn-outline-secondary">Export</button>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-primary" onclick="refreshDashboard()">
+                                <i class="fas fa-sync-alt"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="row g-4 mb-4" data-aos="fade-up">
+                        <div class="col-xl-3 col-md-6">
+                            <div class="stat-card bg-primary text-white">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <h4 class="mb-0" id="totalInvested">$0</h4>
+                                            <p class="mb-0">Total Invested</p>
+                                        </div>
+                                        <div class="stat-icon">
+                                            <i class="fas fa-wallet fa-2x"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-xl-3 col-md-6">
+                            <div class="stat-card bg-success text-white">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <h4 class="mb-0" id="currentValue">$0</h4>
+                                            <p class="mb-0">Current Value</p>
+                                        </div>
+                                        <div class="stat-icon">
+                                            <i class="fas fa-chart-pie fa-2x"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-xl-3 col-md-6">
+                            <div class="stat-card bg-warning text-white">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <h4 class="mb-0" id="monthlyReturns">$0</h4>
+                                            <p class="mb-0">Monthly Returns</p>
+                                        </div>
+                                        <div class="stat-icon">
+                                            <i class="fas fa-coins fa-2x"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-xl-3 col-md-6">
+                            <div class="stat-card bg-info text-white">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <h4 class="mb-0" id="propertyCount">0</h4>
+                                            <p class="mb-0">Properties</p>
+                                        </div>
+                                        <div class="stat-icon">
+                                            <i class="fas fa-building fa-2x"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Row -->
+                    <div class="row g-4 mb-4">
+                        <div class="col-lg-8" data-aos="fade-right">
+                            <div class="dashboard-card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Portfolio Performance</h5>
+                                    <div class="card-actions">
+                                        <select class="form-select form-select-sm" id="performancePeriod">
+                                            <option value="1M">1 Month</option>
+                                            <option value="3M" selected>3 Months</option>
+                                            <option value="6M">6 Months</option>
+                                            <option value="1Y">1 Year</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="portfolioChart" height="300"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-4" data-aos="fade-left">
+                            <div class="dashboard-card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Portfolio Distribution</h5>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="distributionChart" height="300"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="row">
+                        <div class="col-12" data-aos="fade-up">
+                            <div class="dashboard-card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Recent Activity</h5>
+                                    <a href="#transactions" class="btn btn-sm btn-outline-primary">View All</a>
+                                </div>
+                                <div class="card-body">
+                                    <div class="activity-feed" id="recentActivity">
+                                        <!-- Activities will be loaded dynamically -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Investments Section -->
+                <section id="investments" class="dashboard-section" style="display: none;">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2">My Investments</h1>
+                        <button class="btn btn-primary" onclick="window.location.href='properties.html'">
+                            <i class="fas fa-plus me-2"></i>New Investment
+                        </button>
+                    </div>
+
+                    <div class="table-responsive" data-aos="fade-up">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Property</th>
+                                    <th>Investment</th>
+                                    <th>Tokens</th>
+                                    <th>Current Value</th>
+                                    <th>Returns</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="investmentsTable">
+                                <!-- Investments will be loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Properties Section -->
+                <section id="properties" class="dashboard-section" style="display: none;">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2">My Properties</h1>
+                        <button class="btn btn-primary" onclick="showCreatePropertyModal()">
+                            <i class="fas fa-plus me-2"></i>List Property
+                        </button>
+                    </div>
+
+                    <div class="row g-4" id="myProperties">
+                        <!-- Properties will be loaded dynamically -->
+                    </div>
+                </section>
+
+                <!-- Transactions Section -->
+                <section id="transactions" class="dashboard-section" style="display: none;">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2">Transaction History</h1>
+                        <div class="btn-group">
+                            <button class="btn btn-outline-primary btn-sm" onclick="exportTransactions()">
+                                <i class="fas fa-download me-2"></i>Export
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive" data-aos="fade-up">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Method</th>
+                                    <th>Status</th>
+                                    <th>Reference</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactionsTable">
+                                <!-- Transactions will be loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Dividends Section -->
+                <section id="dividends" class="dashboard-section" style="display: none;">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2">Dividend History</h1>
+                        <div class="text-muted">
+                            Total Earned: <span id="totalDividends" class="fw-bold text-success">$0</span>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive" data-aos="fade-up">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Property</th>
+                                    <th>Amount</th>
+                                    <th>Token Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dividendsTable">
+                                <!-- Dividends will be loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section id="settings" class="dashboard-section" style="display: none;">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2">Account Settings</h1>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="dashboard-card" data-aos="fade-up">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Profile Information</h5>
+                                </div>
+                                <div class="card-body">
+                                    <form id="profileForm">
+                                        <div class="row g-3">
+                                            <div class="col-md-6">
+                                                <label class="form-label">First Name</label>
+                                                <input type="text" class="form-control" id="firstName" value="John">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">Last Name</label>
+                                                <input type="text" class="form-control" id="lastName" value="Doe">
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label">Email</label>
+                                                <input type="email" class="form-control" id="email" value="john.doe@example.com">
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label">Phone</label>
+                                                <input type="tel" class="form-control" id="phone" value="+1234567890">
+                                            </div>
+                                            <div class="col-12">
+                                                <button type="submit" class="btn btn-primary">
+                                                    <i class="fas fa-save me-2"></i>Save Changes
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-4">
+                            <div class="dashboard-card" data-aos="fade-up">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Wallet Settings</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label class="form-label">Connected Wallet</label>
+                                        <div class="wallet-info">
+                                            <span id="connectedWallet">Not connected</span>
+                                            <button class="btn btn-sm btn-outline-primary ms-2" onclick="connectWallet()">
+                                                Connect
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">ETH Balance</label>
+                                        <div class="balance-info">
+                                            <span id="ethBalance">0 ETH</span>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">RET Balance</label>
+                                        <div class="balance-info">
+                                            <span id="retBalance">0 RET</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/ethereum.js"></script>
+    <script src="js/paystack.js"></script>
+    <script src="js/allnetwork.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
